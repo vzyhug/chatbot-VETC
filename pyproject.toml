@@ -1,0 +1,9 @@
+[project]
+name = "chatbot-vetc"
+version = "0.1.0"
+description = "Chatbot RAG tư vấn tuyển sinh Trường Cao đẳng Công nghệ TP.HCM (HCT)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
