@@ -23,7 +23,7 @@ Kiến trúc tham khảo từ dự án DVC-BCA-RAG (trợ lý dịch vụ công)
                  │ 4. build_messages(ngữ cảnh, lịch sử đã cắt) → LLM stream          │
                  └──────────────────────────────┬────────────────────────────────────┘
                                                 ▼
-                 streamlit_app.py: hiển thị câu trả lời + nguồn + nút 👍/👎/⚠️
+                 server.py (FastAPI, NDJSON stream) → web/: widget chat hiển thị câu trả lời + nguồn + nút 👍/👎/⚠️
                  src/feedback/chat_logger.py → logs/chat_logs.jsonl
 ```
 
@@ -41,7 +41,7 @@ Kiến trúc tham khảo từ dự án DVC-BCA-RAG (trợ lý dịch vụ công)
 | Nguồn trích dẫn | Placeholder | Hiển thị ngành + mục + điểm của từng chunk | Khắc phục hạn chế #8 |
 | Lịch sử chat | Gửi toàn bộ | Cắt còn `MAX_HISTORY_TURNS` lượt | Khắc phục hạn chế #7 |
 | Log/feedback | Firestore + GitHub Issue | File JSONL cục bộ (`logs/`) | Giai đoạn đầu; nâng lên Firestore khi deploy nhiều người dùng |
-| LLM | `AsyncOpenAI` (Gemini/OpenAI/local) | `OpenAI` đồng bộ, cùng 3 provider | Streamlit chạy đồng bộ |
+| LLM | `AsyncOpenAI` (Gemini/OpenAI/local) | `OpenAI` đồng bộ, cùng 3 provider | FastAPI chạy generator đồng bộ trong threadpool |
 
 ## 3. Dữ liệu nguồn
 
@@ -113,7 +113,7 @@ Pipeline cảnh báo nếu một hồ sơ không ra đủ 8 mục, tức là PDF
 pip install -r requirements.txt
 cp .env.example .env              # điền GEMINI_API_KEY
 python ingestion_pipeline.py      # build lại khi data/raw thay đổi
-streamlit run streamlit_app.py
+python server.py                  # mở http://localhost:8000
 python -m pytest                  # test chunker + QueryAnalyzer (không cần API key)
 python -m pytest tests/test_query_analyzer.py -k ai   # chạy một test
 ```

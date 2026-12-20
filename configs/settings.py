@@ -1,4 +1,4 @@
-"""Cấu hình tập trung. Giá trị lấy từ biến môi trường / file .env / Streamlit secrets."""
+"""Cấu hình tập trung. Giá trị lấy từ biến môi trường / file .env."""
 
 import os
 from pathlib import Path
@@ -27,7 +27,7 @@ SIMILARITY_THRESHOLD = float(_get("SIMILARITY_THRESHOLD", "0.85"))
 # --- LLM (client OpenAI-compatible) ---
 LLM_PROVIDER = _get("LLM_PROVIDER", "gemini")  # gemini | openai | local
 GEMINI_API_KEY = _get("GEMINI_API_KEY", "")
-GEMINI_MODEL = _get("GEMINI_MODEL", "gemini-3.5-pro")
+GEMINI_MODEL = _get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 GEMINI_BASE_URL = _get("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/")
 OPENAI_API_KEY = _get("OPENAI_API_KEY", "")
 OPENAI_MODEL = _get("OPENAI_MODEL", "gpt-4o")

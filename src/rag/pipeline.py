@@ -1,4 +1,4 @@
-"""Pipeline RAG dùng chung cho mọi giao diện (Streamlit, API...).
+"""Pipeline RAG dùng chung cho mọi giao diện (web server FastAPI, test...).
 
 Luồng: guardrail chào hỏi -> phân tích câu hỏi (ngành, chủ đề, câu hỏi nối tiếp)
        -> retrieval -> (không có ngữ cảnh: trả lời cố định) -> prompt -> LLM streaming.

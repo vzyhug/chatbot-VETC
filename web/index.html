@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trường Cao đẳng Công nghệ TP.HCM – Demo chatbot tuyển sinh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="bot" viewBox="0 0 64 64">
+      <path d="M32 4 6 14l26 10 26-10z" fill="#064268"/>
+      <path d="M52 16v10" stroke="#064268" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="52" cy="28" r="3" fill="#F58020" stroke="#064268" stroke-width="2"/>
+      <rect x="12" y="22" width="40" height="34" rx="12" fill="#fff" stroke="#064268" stroke-width="3"/>
+      <rect x="18" y="30" width="28" height="16" rx="8" fill="#064268"/>
+      <g class="bot-eyes" fill="#FFD21F">
+        <rect x="23" y="34" width="5" height="8" rx="2.5"/>
+        <rect x="36" y="34" width="5" height="8" rx="2.5"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="header__top">
+      <div class="wrap header__top-inner">
+        <a href="#" class="brand" aria-label="Trang chủ">
+          <span class="brand__mark">HCT</span>
+          <span class="brand__name">
+            <small>Trường Cao đẳng</small>
+            <b>Công nghệ TP.HCM</b>
+            <em>Ho Chi Minh City College of Technology</em>
+          </span>
+        </a>
+        <nav class="util" aria-label="Liên kết nhanh">
+          <a href="#">Trang chủ</a>
+          <a href="https://tuyensinh.vetc.edu.vn" target="_blank" rel="noopener" class="util__hot">Tuyển sinh<sup>NEW</sup></a>
+          <a href="#">Việc làm sinh viên</a>
+          <span class="util__sep">|</span>
+          <a href="#">E-office</a>
+          <a href="#">Sinh viên</a>
+          <button class="util__search" aria-label="Tìm kiếm" data-ask="Trường có những ngành cao đẳng chính quy nào?">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+        </nav>
+        <button class="nav-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="menu" id="nav" aria-label="Menu chính">
+      <div class="wrap menu__inner">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#" class="has-sub">Phòng ban</a>
+        <a href="#" class="has-sub">Các khoa</a>
+        <a href="#">Phân hiệu Đồng Nai</a>
+        <a href="#tuyen-sinh">Đào tạo</a>
+        <a href="#">Công khai</a>
+        <a href="#">Đảng bộ</a>
+        <a href="#">Đoàn thể</a>
+        <a href="#">Thư viện</a>
+        <a href="#">Tra cứu văn bằng</a>
+        <a href="#tin-tuc" class="has-sub">Tin tức</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Banner ===== -->
+    <section class="banner">
+      <div class="banner__inner">
+        <div class="banner__left">
+          <div class="banner__badge">Tuyển sinh 2027</div>
+          <p class="banner__ministry">Trường Cao đẳng Công nghệ<br>Thành phố Hồ Chí Minh</p>
+          <button class="btn btn--orange" data-ask="Thông tin tuyển sinh cao đẳng chính quy năm 2027 như thế nào?">Hỏi trợ lý tuyển sinh</button>
+        </div>
+        <div class="banner__board">
+          <div class="banner__ribbon"><span>22</span> Ngành đào tạo</div>
+          <ol class="banner__list" id="bannerList"></ol>
+          <p class="banner__hint">Bấm vào tên ngành để hỏi trợ lý</p>
+        </div>
+        <div class="banner__right">
+          <strong>Cao đẳng<br>chính quy</strong>
+          <span>Xét tuyển năm 2027</span>
+        </div>
+      </div>
+      <div class="banner__strip">
+        <div class="wrap banner__strip-inner">
+          <a href="https://tuyensinh.vetc.edu.vn" target="_blank" rel="noopener">🌐 tuyensinh.vetc.edu.vn</a>
+          <a href="tel:0903373447">📞 Tuyển sinh 0903 373 447</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Chọn HCT ===== -->
+    <section class="choose">
+      <div class="wrap">
+        <h2 class="title-orange">Chọn HCT cho hành trình tiếp theo</h2>
+        <div class="choose__grid">
+          <a class="choose__card" href="https://tuyensinh.vetc.edu.vn" target="_blank" rel="noopener">
+            <span class="choose__ico">📝</span>
+            <b>Đăng ký xét tuyển online</b>
+          </a>
+          <button class="choose__card" data-ask="Trường có những ngành cao đẳng chính quy nào? Giới thiệu ngắn từng nhóm ngành.">
+            <span class="choose__ico">🎓</span>
+            <b>Thông tin ngành nghề đào tạo</b>
+          </button>
+          <a class="choose__card" href="https://tuyensinh.vetc.edu.vn/thong-tin-tuyen-sinh-cao-dang-chinh-quy-nam-2027" target="_blank" rel="noopener">
+            <span class="choose__ico">📢</span>
+            <b>Thông báo tuyển sinh cao đẳng – trung cấp</b>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Hiểu biết về HCT ===== -->
+    <section class="about" id="gioi-thieu">
+      <div class="wrap">
+        <div class="about__head">
+          <h2 class="title-white">Hiểu biết về HCT</h2>
+          <p>Hành trình gần 50 năm thay đổi và cống hiến cho nền giáo dục của Trường Cao đẳng Công nghệ Thành phố Hồ Chí Minh.</p>
+        </div>
+        <div class="about__body">
+          <div class="about__panel">
+            <h3>Đào tạo gắn với thực hành và doanh nghiệp</h3>
+            <p>22 ngành cao đẳng chính quy thuộc các lĩnh vực cơ điện, ô tô, thời trang, kinh tế, ngoại ngữ và tin học.</p>
+            <div class="about__actions">
+              <button class="btn btn--white" data-ask="Giới thiệu về Trường Cao đẳng Công nghệ TP.HCM">Khám phá &gt;&gt;</button>
+              <span>Hiểu biết thêm về trường</span>
+            </div>
+          </div>
+          <div class="about__video" aria-label="Video giới thiệu">
+            <span class="about__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <b>Cao đẳng Công nghệ TP. Hồ Chí Minh</b>
+          </div>
+        </div>
+        <div class="stats">
+          <div><strong>48+</strong><span>Năm phát triển</span></div>
+          <div><strong>50.000+</strong><span>Sinh viên đã theo học</span></div>
+          <div><strong>50.000+</strong><span>Sinh viên đã tốt nghiệp</span></div>
+          <div><strong>2</strong><span>Phân hiệu đào tạo</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Tin tức ===== -->
+    <section class="news" id="tin-tuc">
+      <div class="wrap news__grid">
+        <div class="news__col">
+          <h2 class="title-blue">Tin tức &amp; sự kiện</h2>
+          <a class="news__feat" href="https://vetc.edu.vn/cong-nghe-thong-tin-nganh-hoc-tiem-nang" target="_blank" rel="noopener">
+            <span class="news__img" style="--g1:#064268;--g2:#2f8fd0">💻</span>
+            <b>Công nghệ thông tin – ngành học tiềm năng</b>
+          </a>
+          <ul>
+            <li><a href="https://vetc.edu.vn/nganh-thiet-ke-do-hoa-tai-truong-cao-dang-cong-nghe-tphcm-8220co-hoi-va-trien-vong8221" target="_blank" rel="noopener">Ngành Thiết kế đồ họa: cơ hội và triển vọng</a></li>
+            <li><a href="https://vetc.edu.vn/ky-nang-can-thiet-trong-nganh-digital-marketing" target="_blank" rel="noopener">Kỹ năng cần thiết trong ngành Digital Marketing</a></li>
+            <li><a href="https://vetc.edu.vn/nganh-truyen-thong-da-phuong-tien-tai-truong-cao-dang-cong-nghe-tphcm" target="_blank" rel="noopener">Ngành Truyền thông đa phương tiện tại HCT</a></li>
+          </ul>
+          <a class="btn btn--outline" href="https://vetc.edu.vn" target="_blank" rel="noopener">Khám phá thêm</a>
+        </div>
+        <div class="news__col">
+          <h2 class="title-blue">Thông báo chung</h2>
+          <a class="news__feat" href="https://vetc.edu.vn/thong-bao-tuyen-sinh-trinh-do-cao-dang-chinh-quynam-2026" target="_blank" rel="noopener">
+            <span class="news__img" style="--g1:#F58020;--g2:#ffc46b">📢</span>
+            <b>Thông báo tuyển sinh trình độ cao đẳng chính quy</b>
+          </a>
+          <ul>
+            <li><a href="https://tuyensinh.vetc.edu.vn/thong-tin-tuyen-sinh-cao-dang-chinh-quy-nam-2027" target="_blank" rel="noopener">Thông tin tuyển sinh cao đẳng chính quy năm 2027</a></li>
+            <li><a href="https://tuyensinh.vetc.edu.vn/thong-tin-tuyen-sinh-trung-hoc-nghenam-2027" target="_blank" rel="noopener">Thông tin tuyển sinh trung học nghề năm 2027</a></li>
+            <li><a href="https://vetc.edu.vn/muc-tieu-chuong-trinh-va-chuan-dau-ra-cac-nganh-cao-dang-trung-cap-2026" target="_blank" rel="noopener">Mục tiêu chương trình và chuẩn đầu ra các ngành</a></li>
+          </ul>
+          <a class="btn btn--outline" href="https://vetc.edu.vn" target="_blank" rel="noopener">Khám phá thêm</a>
+        </div>
+        <div class="news__col">
+          <h2 class="title-blue">Tin mới theo phòng khoa</h2>
+          <a class="news__feat" href="https://vetc.edu.vn/nganh-cong-nghe-ky-thuat-o-to-tai-truong-cao-dang-cong-nghe-tp-hcm" target="_blank" rel="noopener">
+            <span class="news__img" style="--g1:#0a5a8a;--g2:#5cc3e8">🚗</span>
+            <b>Ngành Công nghệ kỹ thuật ô tô tại HCT</b>
+          </a>
+          <ul>
+            <li><a href="https://vetc.edu.vn/nganh-ky-thuat-may-lanh-va-dieu-hoa-khong-khi-tai-truong-cao-dang-cong-nghe-tphcm" target="_blank" rel="noopener">Ngành Kỹ thuật máy lạnh và điều hòa không khí</a></li>
+            <li><button data-ask="Giới thiệu ngành Trí tuệ nhân tạo (AI)">Ngành Trí tuệ nhân tạo (AI) học gì, làm gì?</button></li>
+            <li><button data-ask="Giới thiệu ngành Ngôn ngữ Hàn Quốc">Ngành Ngôn ngữ Hàn Quốc có gì đặc biệt?</button></li>
+          </ul>
+          <a class="btn btn--outline" href="https://vetc.edu.vn" target="_blank" rel="noopener">Khám phá thêm</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Thông tin tuyển sinh ===== -->
+    <section class="admit" id="tuyen-sinh">
+      <div class="wrap">
+        <div class="admit__head">
+          <h2 class="title-blue">Thông tin tuyển sinh</h2>
+          <p>Thông tin hỗ trợ học sinh, sinh viên cập nhật các thông tin mới nhất cho việc xét tuyển, nguyện vọng và văn bằng 2.</p>
+        </div>
+        <div class="admit__grid">
+          <a class="admit__card" href="https://tuyensinh.vetc.edu.vn/thong-tin-tuyen-sinh-cao-dang-chinh-quy-nam-2027" target="_blank" rel="noopener">
+            <span class="admit__img" style="--g1:#064268;--g2:#3aa0db">🎓</span>
+            <b>Thông tin tuyển sinh hệ cao đẳng chính quy năm 2027</b>
+          </a>
+          <a class="admit__card" href="https://tuyensinh.vetc.edu.vn/thong-tin-tuyen-sinh-trung-hoc-nghenam-2027" target="_blank" rel="noopener">
+            <span class="admit__img" style="--g1:#F58020;--g2:#ffd27a">📄</span>
+            <b>Thông tin tuyển sinh trung học nghề năm 2027</b>
+          </a>
+          <button class="admit__card" data-ask="Hồ sơ đăng ký xét tuyển cao đẳng chính quy 2027 gồm những gì?">
+            <span class="admit__img" style="--g1:#0a5a8a;--g2:#7dd3fc">📝</span>
+            <b>Hồ sơ đăng ký xét tuyển cao đẳng chính quy 2027</b>
+          </button>
+          <a class="admit__card" href="https://tuyensinh.vetc.edu.vn/lien-he" target="_blank" rel="noopener">
+            <span class="admit__img" style="--g1:#c2410c;--g2:#fb923c">☎️</span>
+            <b>Liên hệ phòng tuyển sinh – đào tạo</b>
+          </a>
+        </div>
+        <div class="center"><a class="btn btn--outline" href="https://tuyensinh.vetc.edu.vn" target="_blank" rel="noopener">Khám phá thêm</a></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer" id="lien-he">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="brand">
+          <span class="brand__mark">HCT</span>
+          <span class="brand__name">
+            <small>Trường Cao đẳng</small>
+            <b>Công nghệ TP.HCM</b>
+            <em>Ho Chi Minh City College of Technology</em>
+          </span>
+        </div>
+        <div><small>Hotline:</small><a href="tel:02838970160">028 3897 0160</a></div>
+        <div><small>Tuyển sinh:</small><a href="tel:0903373447">0903 373 447</a></div>
+        <div><small>Email:</small><a href="mailto:tuyensinhvetc@gmail.com">tuyensinhvetc@gmail.com</a></div>
+      </div>
+      <div class="footer__grid">
+        <div>
+          <h4>Trụ sở chính</h4>
+          <p><b>Địa chỉ:</b> Số 586 Kha Vạn Cân, Khu phố 34, Phường Thủ Đức, TP. Hồ Chí Minh</p>
+          <p><b>Điện thoại:</b> 090 337 34 47</p>
+        </div>
+        <div>
+          <h4>Phân hiệu Đồng Nai</h4>
+          <p><b>Địa chỉ:</b> Số 2 Hùng Vương, Phường Trảng Bom, Đồng Nai</p>
+          <p><b>Điện thoại:</b> (0251) 8 951 722 – (0251) 8 951 723</p>
+        </div>
+        <div>
+          <h4>Theo dõi</h4>
+          <div class="social">
+            <a href="#" aria-label="TikTok">♪</a><a href="#" aria-label="Facebook">f</a><a href="https://zalo.me/0903373447" target="_blank" rel="noopener" aria-label="Zalo">Zalo</a><a href="#" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+      </div>
+      <p class="footer__copy">Trang demo chatbot tư vấn tuyển sinh (đồ án sinh viên), giao diện mô phỏng theo website của trường.<br>
+        Thông tin chính thức xem tại <a href="https://vetc.edu.vn" target="_blank" rel="noopener">vetc.edu.vn</a> và <a href="https://tuyensinh.vetc.edu.vn" target="_blank" rel="noopener">tuyensinh.vetc.edu.vn</a>.</p>
+    </div>
+  </footer>
+
+  <!-- Nút nổi bên trái -->
+  <a class="consult" href="https://tuyensinh.vetc.edu.vn/lien-he" target="_blank" rel="noopener">📝 Đăng ký tư vấn</a>
+
+  <!-- Nút nổi bên phải: Zalo, gọi điện -->
+  <div class="float-contact">
+    <a href="https://zalo.me/0903373447" target="_blank" rel="noopener" aria-label="Chat Zalo" class="fc fc--zalo">Zalo</a>
+    <a href="tel:02838970160" aria-label="Gọi hotline" class="fc fc--phone"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+  </div>
+
+  <!-- ================= Chatbot ================= -->
+  <button class="launcher" id="launcher" aria-controls="chat" aria-expanded="false">
+    <span class="launcher__bot"><svg aria-hidden="true"><use href="#bot"/></svg></span>
+    <span class="launcher__text">Hỏi trợ lý tuyển sinh</span>
+    <svg class="launcher__x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+
+  <section class="chat" id="chat" role="dialog" aria-label="Trợ lý tuyển sinh" aria-hidden="true">
+    <header class="chat__bar">
+      <svg class="chat__bot" aria-hidden="true"><use href="#bot"/></svg>
+      <div class="chat__who">
+        <strong>Trợ lý tuyển sinh HCT</strong>
+        <small>Trả lời từ hồ sơ 22 ngành 2027</small>
+      </div>
+      <button class="icon-btn" id="chatReset" title="Cuộc trò chuyện mới" aria-label="Cuộc trò chuyện mới">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="icon-btn" id="chatExpand" title="Phóng to" aria-label="Phóng to">
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>
+      </button>
+      <button class="icon-btn" id="chatClose" title="Đóng" aria-label="Đóng">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="chat__scroll" id="chatScroll">
+      <div class="welcome" id="welcome">
+        <h2>Chào bạn, mình có thể giúp gì?</h2>
+        <p>Mình trả lời về ngành học, chỉ tiêu, mã ngành, cơ hội nghề nghiệp và chính sách tuyển sinh 2027.</p>
+        <div class="topics" id="topics"></div>
+        <h3>Hoặc chọn một ngành</h3>
+        <div class="pick" id="pick"></div>
+      </div>
+      <div class="thread" id="thread"></div>
+    </div>
+
+    <form class="composer" id="chatForm" autocomplete="off">
+      <textarea id="chatInput" rows="1" maxlength="2000" placeholder="Nhập câu hỏi của bạn" aria-label="Câu hỏi"></textarea>
+      <button type="submit" id="chatSend" aria-label="Gửi câu hỏi">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <p class="chat__note">Câu trả lời tạo tự động, hãy kiểm tra lại với phòng tuyển sinh trước khi nộp hồ sơ.</p>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
