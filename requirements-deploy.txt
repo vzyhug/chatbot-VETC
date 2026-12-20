@@ -1,0 +1,12 @@
+# Minimal runtime deps for small hosts (Render free, 512 MB RAM).
+# No torch / sentence-transformers: queries are embedded with ONNX (EMBEDDING_BACKEND=onnx).
+# Building the index (ingestion_pipeline.py) still uses the full requirements.txt locally.
+faiss-cpu>=1.8
+numpy>=1.26
+openai>=1.40
+python-dotenv>=1.0
+fastapi>=0.110
+uvicorn>=0.29
+onnxruntime>=1.17
+sentencepiece>=0.2
+huggingface_hub>=0.23

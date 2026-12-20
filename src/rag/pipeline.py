@@ -30,7 +30,7 @@ def _static(text: str) -> Iterator[str]:
 
 class RAGPipeline:
     def __init__(self):
-        self.retriever = Retriever(settings.VECTOR_INDEX_DIR, settings.EMBEDDING_MODEL)
+        self.retriever = Retriever(settings.VECTOR_INDEX_DIR, settings.EMBEDDING_MODEL, settings.EMBEDDING_BACKEND)
         self.analyzer = QueryAnalyzer(self.retriever.program_names)
         self.client, self.model = create_client()
 

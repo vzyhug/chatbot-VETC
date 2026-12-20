@@ -1,13 +1,3 @@
----
-title: Chatbot tuyển sinh HCT
-emoji: 🎓
-colorFrom: blue
-colorTo: yellow
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # chatbot-VETC
 
 Chatbot RAG tư vấn tuyển sinh cao đẳng chính quy 2027 của Trường Cao đẳng Công nghệ TP.HCM (HCT). Dữ liệu là 22 hồ sơ ngành trong `data/raw/`.

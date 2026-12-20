@@ -6,8 +6,8 @@ from pathlib import Path
 
 import faiss
 import numpy as np
-from sentence_transformers import SentenceTransformer
 
+from src.rag.embedder import create_embedder
 from src.rag.query_analyzer import QueryAnalysis
 
 TOPIC_BOOST = 0.05
@@ -22,7 +22,7 @@ class RetrievedChunk:
 
 
 class Retriever:
-    def __init__(self, index_dir: Path, model_name: str):
+    def __init__(self, index_dir: Path, model_name: str, backend: str = "auto"):
         meta = json.loads((index_dir / "metadata.json").read_text(encoding="utf-8"))
         if meta["embedding_model"] != model_name:
             raise ValueError(
@@ -31,7 +31,7 @@ class Retriever:
             )
         self.records = meta["records"]
         self.index = faiss.read_index(str(index_dir / "index.faiss"))
-        self.model = SentenceTransformer(model_name)
+        self.embedder = create_embedder(model_name, backend)
         self.query_prefix = "query: " if "e5" in model_name.lower() else ""
 
     @property
@@ -43,7 +43,7 @@ class Retriever:
         }
 
     def _cosine_all(self, query: str) -> np.ndarray:
-        q = self.model.encode([self.query_prefix + query], normalize_embeddings=True).astype(np.float32)
+        q = self.embedder.encode(self.query_prefix + " ".join(query.split()))
         # Kho nhỏ (~200 chunk) nên lấy điểm của toàn bộ rồi lọc theo metadata.
         scores, ids = self.index.search(q, self.index.ntotal)
         out = np.empty(self.index.ntotal, dtype=np.float32)

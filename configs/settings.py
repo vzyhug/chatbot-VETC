@@ -21,6 +21,7 @@ VECTOR_INDEX_DIR = DATA_PROCESSED_DIR / "vector_index"
 
 # --- Embedding & retrieval ---
 EMBEDDING_MODEL = _get("EMBEDDING_MODEL", "intfloat/multilingual-e5-small")
+EMBEDDING_BACKEND = _get("EMBEDDING_BACKEND", "auto")  # auto | torch | onnx (onnx: không cần torch, nhẹ RAM)
 TOP_K = int(_get("TOP_K", "6"))
 SIMILARITY_THRESHOLD = float(_get("SIMILARITY_THRESHOLD", "0.85"))
 
